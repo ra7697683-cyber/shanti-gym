@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shanti Gym | Train Strong. Live Strong.</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#090909;
+    color:#fff;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 7%;
+    background:rgba(0,0,0,.90);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #222;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#ff3b00;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#ff3b00;
+}
+
+.nav-btn{
+    background:#ff3b00;
+    padding:11px 18px;
+    border-radius:25px;
+    font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:130px 7% 70px;
+
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.35)),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+
+.hero-content{
+    max-width:720px;
+}
+
+.hero small{
+    color:#ff3b00;
+    font-weight:bold;
+    letter-spacing:4px;
+}
+
+.hero h1{
+    font-size:clamp(50px,8vw,90px);
+    line-height:.95;
+    margin:22px 0;
+}
+
+.hero h1 span{
+    color:#ff3b00;
+}
+
+.hero p{
+    color:#ddd;
+    font-size:18px;
+    line-height:1.7;
+    max-width:600px;
+    margin-bottom:32px;
+}
+
+.btn{
+    display:inline-block;
+    background:#ff3b00;
+    color:white;
+    padding:15px 27px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    margin-right:10px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.btn-outline{
+    background:transparent;
+    border:1px solid white;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    background:#111;
+    border-top:1px solid #222;
+    border-bottom:1px solid #222;
+}
+
+.stat{
+    text-align:center;
+    padding:35px 15px;
+    border-right:1px solid #222;
+}
+
+.stat h3{
+    font-size:35px;
+    color:#ff3b00;
+}
+
+.stat p{
+    color:#999;
+    margin-top:8px;
+}
+
+/* GENERAL */
+
+section{
+    padding:90px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:42px;
+}
+
+.section-title span{
+    color:#ff3b00;
+}
+
+.section-title p{
+    color:#888;
+    margin-top:10px;
+}
+
+/* PROGRAMS */
+
+.programs{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.program{
+    background:#151515;
+    border:1px solid #252525;
+    border-radius:18px;
+    padding:30px;
+    transition:.3s;
+}
+
+.program:hover{
+    transform:translateY(-8px);
+    border-color:#ff3b00;
+}
+
+.program-icon{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.program h3{
+    font-size:23px;
+    margin-bottom:12px;
+}
+
+.program p{
+    color:#999;
+    line-height:1.7;
+}
+
+/* PRICING */
+
+.pricing{
+    background:#111;
+}
+
+.price-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.price-card{
+    background:#191919;
+    border:1px solid #292929;
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+}
+
+.price-card.featured{
+    border:2px solid #ff3b00;
+    transform:scale(1.04);
+}
+
+.price-card h3{
+    font-size:23px;
+}
+
+.price{
+    font-size:40px;
+    font-weight:bold;
+    margin:20px 0;
+    color:#ff3b00;
+}
+
+.price span{
+    font-size:14px;
+    color:#777;
+}
+
+.price-card ul{
+    list-style:none;
+    color:#bbb;
+    line-height:2.2;
+    margin-bottom:25px;
+}
+
+/* ABOUT */
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+    height:480px;
+    object-fit:cover;
+}
+
+.about h2{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.about p{
+    color:#aaa;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.03);
+}
+
+/* CONTACT */
+
+.contact{
+    background:#111;
+    text-align:center;
+}
+
+.contact-box{
+    max-width:750px;
+    margin:auto;
+}
+
+.contact-item{
+    margin:20px 0;
+    color:#bbb;
+    font-size:17px;
+}
+
+.contact-item strong{
+    color:white;
+}
+
+.contact-item a{
+    color:#ff3b00;
+    text-decoration:none;
+}
+
+/* FOOTER */
+
+footer{
+    background:#050505;
+    text-align:center;
+    padding:40px 7%;
+    color:#777;
+}
+
+footer .logo{
+    color:white;
+    margin-bottom:15px;
+}
+
+/* MOBILE */
+
+@media(max-width:750px){
+
+    nav{
+        padding:18px 5%;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .hero{
+        padding:120px 5% 60px;
+    }
+
+    section{
+        padding:70px 5%;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .programs,
+    .price-grid{
+        grid-template-columns:1fr;
+    }
+
+    .price-card.featured{
+        transform:none;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .about img{
+        height:350px;
+    }
+
+    .gallery{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .gallery img{
+        height:180px;
+    }
+
+    .hero h1{
+        font-size:55px;
+    }
+
+    .nav-btn{
+        padding:9px 13px;
+        font-size:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">
+        SHANTI <span>GYM</span>
+    </div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a class="nav-btn"
+       href="https://wa.me/916009547134?text=Hello%20Shanti%20Gym%2C%20I%20want%20to%20know%20about%20membership."
+       target="_blank">
+       Join Now
+    </a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <small>SHANTI GYM • FITNESS & STRENGTH</small>
+
+        <h1>
+            BUILD YOUR<br>
+            <span>STRONGEST SELF.</span>
+        </h1>
+
+        <p>
+            Train harder. Move better. Become stronger.
+            Shanti Gym gives you the environment, equipment
+            and motivation to work towards your fitness goals.
+        </p>
+
+        <a href="#plans" class="btn">
+            View Membership
+        </a>
+
+        <a href="tel:+916009547134" class="btn btn-outline">
+            📞 Call Now
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<div class="stats">
+
+    <div class="stat">
+        <h3>100+</h3>
+        <p>Members</p>
+    </div>
+
+    <div class="stat">
+        <h3>20+</h3>
+        <p>Equipment</p>
+    </div>
+
+    <div class="stat">
+        <h3>5+</h3>
+        <p>Training Programs</p>
+    </div>
+
+    <div class="stat">
+        <h3>7</h3>
+        <p>Days Open</p>
+    </div>
+
+</div>
+
+
+<!-- PROGRAMS -->
+
+<section id="programs">
+
+    <div class="section-title">
+
+        <h2>Our <span>Programs</span></h2>
+
+        <p>Train according to your goals.</p>
+
+    </div>
+
+    <div class="programs">
+
+        <div class="program">
+
+            <div class="program-icon">🏋️</div>
+
+            <h3>Strength Training</h3>
+
+            <p>
+                Build strength with structured workouts
+                and proper training techniques.
+            </p>
+
+        </div>
+
+
+        <div class="program">
+
+            <div class="program-icon">🔥</div>
+
+            <h3>Fitness Training</h3>
+
+            <p>
+                Improve your fitness and build an active,
+                healthy lifestyle with guided workouts.
+            </p>
+
+        </div>
+
+
+        <div class="program">
+
+            <div class="program-icon">💪</div>
+
+            <h3>Muscle Building</h3>
+
+            <p>
+                Progressive resistance training designed
+                to help you become stronger.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MEMBERSHIP -->
+
+<section class="pricing" id="plans">
+
+    <div class="section-title">
+
+        <h2>Membership <span>Plans</span></h2>
+
+        <p>Choose the plan that works for you.</p>
+
+    </div>
+
+
+    <div class="price-grid">
+
+        <!-- 1 MONTH -->
+
+        <div class="price-card">
+
+            <h3>1 Month</h3>
+
+            <div class="price">
+                ₹999
+                <span>/month</span>
+            </div>
+
+            <ul>
+                <li>✓ Gym Access</li>
+                <li>✓ Basic Equipment</li>
+                <li>✓ General Guidance</li>
+            </ul>
+
+            <a href="https://wa.me/916009547134?text=Hello%20Shanti%20Gym%2C%20I%20am%20interested%20in%20the%201%20month%20membership."
+               target="_blank"
+               class="btn">
+               Enquire Now
+            </a>
+
+        </div>
+
+
+        <!-- 3 MONTH -->
+
+        <div class="price-card featured">
+
+            <h3>3 Months</h3>
+
+            <div class="price">
+                ₹2,499
+                <span>/3 months</span>
+            </div>
+
+            <ul>
+                <li>✓ Full Gym Access</li>
+                <li>✓ Training Guidance</li>
+                <li>✓ Workout Planning</li>
+                <li>✓ Best Value</li>
+            </ul>
+
+            <a href="https://wa.me/916009547134?text=Hello%20Shanti%20Gym%2C%20I%20am%20interested%20in%20the%203%20month%20membership."
+               target="_blank"
+               class="btn">
+               Join Now
+            </a>
+
+        </div>
+
+
+        <!-- 6 MONTH -->
+
+        <div class="price-card">
+
+            <h3>6 Months</h3>
+
+            <div class="price">
+                ₹4,499
+                <span>/6 months</span>
+            </div>
+
+            <ul>
+                <li>✓ Full Gym Access</li>
+                <li>✓ Training Guidance</li>
+                <li>✓ Workout Planning</li>
+                <li>✓ Long-Term Value</li>
+            </ul>
+
+            <a href="https://wa.me/916009547134?text=Hello%20Shanti%20Gym%2C%20I%20am%20interested%20in%20the%206%20month%20membership."
+               target="_blank"
+               class="btn">
+               Enquire Now
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85">
+
+        <div>
+
+            <h2>
+                More Than A
+                <span style="color:#ff3b00;">Gym.</span>
+            </h2>
+
+            <p>
+                Shanti Gym is a place where people come to
+                work on themselves, stay active and build
+                confidence.
+            </p>
+
+            <p>
+                Whether you're starting your fitness journey
+                or already training regularly, our goal is to
+                provide a motivating and comfortable environment.
+            </p>
+
+            <br>
+
+            <a href="https://wa.me/916009547134?text=Hello%20Shanti%20Gym%2C%20I%20want%20to%20visit%20the%20gym."
+               target="_blank"
+               class="btn">
+               💬 WhatsApp Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Inside <span>Shanti Gym</span></h2>
+
+        <p>Train in a motivating environment.</p>
+
+    </div>
+
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80">
+
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80">
+
+        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80">
+
+        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=80">
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="contact-box">
+
+        <div class="section-title">
+
+            <h2>Start Your <span>Journey</span></h2>
+
+            <p>Ready to get stronger?</p>
+
+        </div>
+
+
+        <!-- PHONE -->
+
+        <div class="contact-item">
+
+            📞 <strong>Phone:</strong>
+
+            <a href="tel:+916009547134">
+                +91 60095 47134
+            </a>
+
+        </div>
+
+
+        <!-- WHATSAPP -->
+
+        <div class="contact-item">
+
+            💬 <strong>WhatsApp:</strong>
+
+            <a href="https://wa.me/916009547134?text=Hello%20Shanti%20Gym%2C%20I%20want%20to%20know%20more%20about%20membership."
+               target="_blank">
+                +91 60095 47134
+            </a>
+
+        </div>
+
+
+        <!-- LOCATION -->
+
+        <div class="contact-item">
+
+            📍 <strong>Location:</strong>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Lahorijaan%2C%20Dimapur%2C%20Nagaland"
+               target="_blank">
+                Lahorijaan, Dimapur, Nagaland
+            </a>
+
+        </div>
+
+
+        <!-- TIMING -->
+
+        <div class="contact-item">
+
+            🕐 <strong>Opening Hours:</strong>
+
+            6:00 AM – 10:00 PM
+
+        </div>
+
+
+        <br>
+
+        <a href="https://wa.me/916009547134?text=Hello%20Shanti%20Gym%2C%20I%20want%20to%20know%20more%20about%20membership."
+           target="_blank"
+           class="btn">
+           💬 Chat on WhatsApp
+        </a>
+
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Lahorijaan%2C%20Dimapur%2C%20Nagaland"
+           target="_blank"
+           class="btn btn-outline">
+           📍 Get Directions
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="logo">
+        SHANTI <span>GYM</span>
+    </div>
+
+    <p>
+        Train Strong. Live Strong.
+    </p>
+
+    <br>
+
+    <p>
+        📍 Lahorijaan, Dimapur, Nagaland
+    </p>
+
+    <p>
+        📞 +91 60095 47134
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 Shanti Gym. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
